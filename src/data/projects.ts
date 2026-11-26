@@ -68,6 +68,30 @@ export const projects: Project[] = [
     gallery: Array.from({ length: 6 }, (_, i) => `/shots/glowy-${i + 1}.webp`),
   },
   {
+    id: 'velys',
+    name: 'VELYS',
+    category: 'Client · E-commerce',
+    year: '2026',
+    summary:
+      "Maison de beauté à l'esprit méditerranéen : soins, parfum et compléments répartis en trois univers. Vitrine éditoriale animée au scroll, fiches produit, panier et commande, prix en TND. Déployée sur Netlify.",
+    stack: ['React', 'Vite', 'Netlify'],
+    href: 'https://velys-boutique.netlify.app/',
+    linkLabel: 'Site en ligne',
+    images: ['/shots/velys-1.webp', '/shots/velys-2.webp', '/shots/velys-3.webp'],
+  },
+  {
+    id: 'binetna',
+    name: 'BINETNA',
+    category: 'Client · Streetwear',
+    year: '2026',
+    summary:
+      "Boutique de hoodies graphiques : 17 collections, 83 déclinaisons, carrousel plein écran sur fond noir, choix des coloris et panier. Catalogue servi par Supabase, PWA installable, déployée sur Vercel.",
+    stack: ['Vanilla JS', 'Supabase', 'PWA', 'Vercel'],
+    href: 'https://binetna-theta.vercel.app/',
+    linkLabel: 'Site en ligne',
+    images: ['/shots/binetna-1.webp', '/shots/binetna-2.webp', '/shots/binetna-3.webp'],
+  },
+  {
     id: 'john-coffee',
     name: 'John Coffee Food',
     category: 'Client · Gestion de café',
