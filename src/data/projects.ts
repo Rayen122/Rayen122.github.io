@@ -90,6 +90,7 @@ export const projects: Project[] = [
     href: 'https://binetna-theta.vercel.app/',
     linkLabel: 'Site en ligne',
     images: ['/shots/binetna-1.webp', '/shots/binetna-2.webp', '/shots/binetna-3.webp'],
+    gallery: Array.from({ length: 4 }, (_, i) => `/shots/binetna-${i + 1}.webp`),
   },
   {
     id: 'john-coffee',
