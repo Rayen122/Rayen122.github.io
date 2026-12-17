@@ -168,16 +168,6 @@ export const projects: Project[] = [
     images: ['/shots/palvina-1.webp', '/shots/palvina-2.webp', '/shots/palvina-3.webp'],
   },
   {
-    id: 'zouza',
-    name: 'Zouza',
-    category: 'Client · Pâtisserie',
-    year: '2026',
-    summary:
-      "Pâtisserie artisanale tunisienne : une caméra plonge dans l'atelier, le four et les ingrédients au fil du scroll, sans coupure. Vidéos générées puis découpées, commande par WhatsApp.",
-    stack: ['Scroll scrub', 'Video pipeline', 'Vanilla JS'],
-    images: ['/shots/zouza-1.webp', '/shots/zouza-2.webp', '/shots/zouza-3.webp'],
-  },
-  {
     id: 'khademni',
     name: 'Khademni',
     category: 'Produit · App mobile',
