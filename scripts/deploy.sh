@@ -15,6 +15,7 @@ touch "$STAGE/.nojekyll"
 git -C "$STAGE" init -q -b gh-pages
 git -C "$STAGE" add -A
 git -C "$STAGE" commit -q -m "Deploy portfolio build ($(date -u +%Y-%m-%dT%H:%M:%SZ))"
-git -C "$STAGE" push -q --force "$REMOTE" gh-pages
+# The whole build goes up in one push; a larger buffer avoids HTTP 408 timeouts.
+git -C "$STAGE" -c http.postBuffer=524288000 push -q --force "$REMOTE" gh-pages
 
 echo "Deployed -> https://rayen122.github.io/"
