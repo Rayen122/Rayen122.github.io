@@ -158,16 +158,6 @@ export const projects: Project[] = [
     images: ['/shots/hydro-1.webp', '/shots/hydro-2.webp', '/shots/hydro-3.webp'],
   },
   {
-    id: 'palvina',
-    name: 'Palvina',
-    category: 'Client · Mode',
-    year: '2026',
-    summary:
-      "Boutique de mode modeste branchée sur l'Instagram de la marque : les publications deviennent des fiches produit, un parseur lit prix, tailles et couleurs dans les légendes. Bilingue FR / EN, trois devises.",
-    stack: ['React', 'Instagram Graph API', 'Vite', 'i18n', 'Multi-devise'],
-    images: ['/shots/palvina-1.webp', '/shots/palvina-2.webp', '/shots/palvina-3.webp'],
-  },
-  {
     id: 'khademni',
     name: 'Khademni',
     category: 'Produit · App mobile',

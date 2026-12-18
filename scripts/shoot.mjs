@@ -12,7 +12,6 @@ const TARGETS = [
   { key: 'farhty',     url: 'https://farhty.vercel.app',              scrolls: [0, 800, 1800] },
   { key: 'hydro',      dir: '/Users/rayen/Desktop/HYDR-project/site', port: 4902, php: true, scrolls: [0, 1000, 2400] },
   { key: 'calyrox',    dir: '/Users/rayen/sport',                     port: 4903, scrolls: [0, 900, 2000] },
-  { key: 'palvina',    dir: '/Users/rayen/palvina/dist',              port: 4904, scrolls: [0, 900, 2000] },
   { key: 'jiji',       dir: '/Users/rayen/jiji/out/renderer',         port: 4905, scrolls: [0, 0, 0] },
   { key: 'mayastyle',  dir: '/Users/rayen/mayastyle/dist',            port: 4906, scrolls: [0, 1100, 2400] },
   { key: 'sashastyle', dir: '/Users/rayen/sashastyle/dist',           port: 4907, scrolls: [0, 900, 2000] },
