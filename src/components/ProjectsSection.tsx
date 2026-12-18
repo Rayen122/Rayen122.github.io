@@ -6,7 +6,7 @@ import FadeIn from './FadeIn'
 import LiveProjectButton from './LiveProjectButton'
 import Lightbox from './Lightbox'
 import type { LightboxState } from './Lightbox'
-import { projects, sideProjects } from '../data/projects'
+import { projects } from '../data/projects'
 import type { Project } from '../data/projects'
 
 const RADIUS = 'rounded-[32px] sm:rounded-[50px] md:rounded-[60px]'
@@ -177,7 +177,12 @@ export default function ProjectsSection() {
         </h2>
       </FadeIn>
 
-      <div ref={containerRef} className={`mx-auto max-w-[1400px] ${STACK_VARS}`}>
+      {/* The deepest card hangs --stack-step × (total − 1) below its sticky slot: keep room for it. */}
+      <div
+        ref={containerRef}
+        className={`mx-auto max-w-[1400px] ${STACK_VARS}`}
+        style={{ paddingBottom: `calc(var(--stack-step) * ${projects.length - 1})` }}
+      >
         {projects.map((project, i) => (
           <Card
             key={project.id}
@@ -188,45 +193,6 @@ export default function ProjectsSection() {
             onOpen={openGallery}
           />
         ))}
-      </div>
-
-      <div className="mx-auto mt-24 max-w-[1400px] sm:mt-32">
-        <FadeIn delay={0} y={30}>
-          <h3 className="mb-8 text-center text-sm font-light uppercase tracking-[0.3em] text-[#D7E2EA]/50 sm:mb-12">
-            Autres réalisations
-          </h3>
-        </FadeIn>
-
-        <ul className="grid list-none grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {sideProjects.map((item, i) => (
-            <FadeIn
-              as="li"
-              key={item.name}
-              delay={(i % 4) * 0.08}
-              y={30}
-              className="overflow-hidden rounded-3xl border border-[#D7E2EA]/15 bg-white/[0.02]"
-            >
-              {item.image ? (
-                <img
-                  src={item.image}
-                  alt={`${item.name} — aperçu`}
-                  loading="lazy"
-                  decoding="async"
-                  className={`h-40 w-full object-cover object-top ${ZOOM}`}
-                  onClick={() => openGallery(item.name, [item.image!], item.image!)}
-                />
-              ) : (
-                <div className="flex h-40 w-full items-center justify-center bg-gradient-to-br from-[#1a1a1a] to-[#0C0C0C]">
-                  <span className="hero-heading text-5xl font-black">{item.name.slice(0, 2)}</span>
-                </div>
-              )}
-              <div className="flex flex-col gap-1 p-4">
-                <span className="text-base font-medium uppercase tracking-wide text-[#D7E2EA]">{item.name}</span>
-                <span className="text-xs font-light leading-relaxed text-[#D7E2EA]/50">{item.meta}</span>
-              </div>
-            </FadeIn>
-          ))}
-        </ul>
       </div>
 
       <Lightbox

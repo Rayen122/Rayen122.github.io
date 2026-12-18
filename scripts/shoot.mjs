@@ -12,13 +12,6 @@ const TARGETS = [
   { key: 'farhty',     url: 'https://farhty.vercel.app',              scrolls: [0, 800, 1800] },
   { key: 'hydro',      dir: '/Users/rayen/Desktop/HYDR-project/site', port: 4902, php: true, scrolls: [0, 1000, 2400] },
   { key: 'calyrox',    dir: '/Users/rayen/sport',                     port: 4903, scrolls: [0, 900, 2000] },
-  { key: 'jiji',       dir: '/Users/rayen/jiji/out/renderer',         port: 4905, scrolls: [0, 0, 0] },
-  { key: 'mayastyle',  dir: '/Users/rayen/mayastyle/dist',            port: 4906, scrolls: [0, 1100, 2400] },
-  { key: 'sashastyle', dir: '/Users/rayen/sashastyle/dist',           port: 4907, scrolls: [0, 900, 2000] },
-  { key: 'parfum',     dir: '/Users/rayen/parfum/out',                port: 4908, scrolls: [0, 900, 2000] },
-  { key: 'autocar',    dir: '/Users/rayen/autocar',                   port: 4910, scrolls: [0, 1000, 2200] },
-  { key: 'resto',      dir: '/Users/rayen/resto',                     port: 4911, scrolls: [0, 900, 2000] },
-  { key: 'rodayne',    dir: '/Users/rayen/rodayne',                   port: 4912, path: '/roudayna_redesign.html', scrolls: [0, 1000, 2200] },
   { key: 'isp',        dir: '/Users/rayen/Desktop/isp copie/isp-automation-website', port: 4913, php: true, path: '/index.php', scrolls: [0, 1100, 2600] },
 ];
 

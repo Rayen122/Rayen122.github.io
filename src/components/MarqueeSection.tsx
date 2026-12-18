@@ -2,11 +2,8 @@ import { useEffect, useRef, useState } from 'react'
 
 const SHOTS = [
   'raisstore-1', 'farhty-1', 'calyrox-1', 'isp-1', 'hydro-1',
-  'mayastyle-1', 'sashastyle-1', 'parfum-1', 'autocar-1', 'resto-1', 'rodayne-1',
-  'jiji-1', 'raisstore-2', 'farhty-2', 'calyrox-2', 'hydro-2',
-  'isp-2', 'mayastyle-2', 'sashastyle-2', 'parfum-2', 'autocar-2', 'resto-2',
-  'rodayne-2', 'raisstore-3', 'farhty-3', 'calyrox-3', 'hydro-3',
-  'isp-3', 'mayastyle-3', 'sashastyle-3', 'parfum-3', 'autocar-3', 'resto-3',
+  'raisstore-2', 'farhty-2', 'calyrox-2', 'hydro-2', 'isp-2',
+  'raisstore-3', 'farhty-3', 'calyrox-3', 'hydro-3', 'isp-3',
 ].map((n) => `/shots/${n}.webp`)
 
 const HALF = Math.ceil(SHOTS.length / 2)
