@@ -7,24 +7,22 @@ const LOGOS = [
 
 export default function LogosSection() {
   return (
-    <section className="flex flex-col items-center gap-8 px-5 pb-20 pt-4 sm:px-8 md:px-10">
-      <FadeIn delay={0} y={20}>
-        <p className="text-center text-xs font-medium uppercase tracking-[0.3em] text-[#8A97A3]">
-          Logos que j&apos;ai conçus
-        </p>
+    <section className="mx-auto grid max-w-[1464px] gap-8 px-5 pt-20 md:grid-cols-12 md:px-8 md:pt-28">
+      <FadeIn delay={0} y={20} className="md:col-span-3">
+        <h2 className="text-lg text-mist/60">Logos que j&apos;ai conçus</h2>
       </FadeIn>
 
-      <div className="flex w-full max-w-3xl flex-col gap-5 sm:flex-row">
+      <div className="flex flex-col gap-3 sm:flex-row md:col-span-9">
         {LOGOS.map((logo, i) => (
           <FadeIn key={logo.name} delay={0.1 + i * 0.1} y={20} className="flex-1">
             <div
-              className="flex h-[140px] items-center justify-center rounded-2xl border border-white/10 px-8 sm:h-[160px]"
+              className="flex h-[150px] items-center justify-center rounded-lg px-8 ring-1 ring-inset ring-white/10 md:h-[220px]"
               style={{ backgroundColor: logo.bg }}
             >
               <img
                 src={logo.src}
                 alt={`Logo ${logo.name}`}
-                className="max-h-[70px] w-auto max-w-full object-contain sm:max-h-[80px]"
+                className="max-h-[70px] w-auto max-w-full object-contain md:max-h-[96px]"
               />
             </div>
           </FadeIn>

@@ -15,6 +15,9 @@ export type Project = {
   gallery?: string[]
 }
 
+/** 1024×640 tile used by the hero ribbon and grid — built by scripts/ribbon-tiles.sh. */
+export const tileOf = (project: Project) => `/ribbon/${project.id}.webp`
+
 /** The pieces of work that carry the portfolio — each card stacks and scales on scroll. */
 export const projects: Project[] = [
   {

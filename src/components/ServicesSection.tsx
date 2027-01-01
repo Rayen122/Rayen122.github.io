@@ -41,50 +41,37 @@ const SERVICES = [
 
 export default function ServicesSection() {
   return (
-    <section
-      id="services"
-      className="relative z-0 rounded-t-[40px] bg-white px-5 py-20 sm:rounded-t-[50px] sm:px-8 sm:py-24 md:rounded-t-[60px] md:px-10 md:py-32"
-    >
-      <FadeIn delay={0} y={40}>
-        <h2
-          className="mb-16 text-center font-black uppercase leading-none tracking-tight text-[#0C0C0C] sm:mb-20 md:mb-28"
-          style={{ fontSize: 'clamp(3rem, 12vw, 160px)' }}
-        >
-          Services
-        </h2>
-      </FadeIn>
+    <section id="services" className="px-5 pb-16 pt-14 md:px-8 md:pb-24 md:pt-20">
+      <div className="mx-auto max-w-[1400px]">
+        <FadeIn delay={0} y={40}>
+          <h2 className="display mb-12 text-mist md:mb-20" style={{ fontSize: 'clamp(3.6rem, 14vw, 13rem)' }}>
+            Services
+          </h2>
+        </FadeIn>
 
-      <div className="mx-auto max-w-5xl">
-        {SERVICES.map((service, i) => (
-          <FadeIn
-            key={service.number}
-            delay={i * 0.1}
-            y={30}
-            className="flex flex-col gap-3 border-t py-8 last:border-b sm:flex-row sm:items-start sm:gap-8 sm:py-10 md:gap-12 md:py-12"
-            style={{ borderColor: 'rgba(12, 12, 12, 0.15)' }}
-          >
-            <span
-              className="shrink-0 font-black leading-none text-[#0C0C0C]"
-              style={{ fontSize: 'clamp(3rem, 10vw, 140px)' }}
+        <ul className="list-none">
+          {SERVICES.map((service) => (
+            <FadeIn
+              key={service.number}
+              as="li"
+              y={24}
+              className="group grid gap-3 border-t border-mist/15 py-7 last:border-b md:grid-cols-12 md:items-baseline md:gap-8 md:py-9"
             >
-              {service.number}
-            </span>
-            <div className="flex flex-col gap-2 pt-1 md:gap-4 md:pt-3">
+              <span className="hidden text-sm tabular-nums text-mist/60 transition-colors duration-300 group-hover:text-violet-light md:col-span-1 md:block">
+                {service.number}
+              </span>
               <h3
-                className="font-medium uppercase leading-none text-[#0C0C0C]"
-                style={{ fontSize: 'clamp(1rem, 2.2vw, 2.1rem)' }}
+                className="tracking-[-0.04em] text-mist md:col-span-6"
+                style={{ fontSize: 'clamp(1.6rem, 3.4vw, 3.2rem)', lineHeight: 1.02 }}
               >
                 {service.name}
               </h3>
-              <p
-                className="max-w-2xl font-light leading-relaxed text-[#0C0C0C]"
-                style={{ fontSize: 'clamp(0.85rem, 1.6vw, 1.25rem)', opacity: 0.6 }}
-              >
+              <p className="max-w-[58ch] text-[0.95rem] leading-relaxed text-mist/65 md:col-span-5">
                 {service.description}
               </p>
-            </div>
-          </FadeIn>
-        ))}
+            </FadeIn>
+          ))}
+        </ul>
       </div>
     </section>
   )

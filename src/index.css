@@ -30,7 +30,7 @@
   }
 
   body {
-    font-family: 'Kanit', sans-serif;
+    @apply font-sans;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
@@ -89,11 +89,99 @@
     }
   }
 
-  .hero-heading {
-    background: linear-gradient(180deg, #646973 0%, #bbccd7 100%);
-    -webkit-background-clip: text;
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
-    color: transparent;
+  /* Every oversized line on the page: regular weight, set tight. */
+  .display {
+    font-weight: 400;
+    letter-spacing: -0.06em;
+    line-height: 0.86;
+    text-transform: uppercase;
+  }
+
+  .hero-stage {
+    --portrait-h: min(38svh, 24vw);
+    --stage-y: 46%;
+    background: linear-gradient(180deg, #1b1920 0%, #0c0c0c 36%);
+  }
+
+  /* The portrait sits between the two words: the first slides behind it, the second in front. */
+  .hero-word {
+    @apply display absolute whitespace-nowrap text-mist;
+    font-size: min(14vw, 30svh);
+    will-change: transform;
+  }
+
+  .hero-word-top {
+    z-index: 1;
+    right: calc(50% + var(--portrait-h) * 0.4 + 0.03em);
+    bottom: calc(100% - var(--stage-y) + 0.02em);
+  }
+
+  .hero-word-bottom {
+    z-index: 3;
+    left: calc(50% + var(--portrait-h) * 0.22);
+    top: calc(var(--stage-y) + 0.02em);
+  }
+
+  .hero-portrait {
+    @apply absolute overflow-hidden rounded-lg;
+    z-index: 2;
+    height: var(--portrait-h);
+    aspect-ratio: 4 / 5;
+    left: calc(50% - var(--portrait-h) * 0.4);
+    top: calc(var(--stage-y) - var(--portrait-h) / 2);
+  }
+
+  .hero-portrait img {
+    height: 100%;
+    width: 100%;
+    object-fit: cover;
+  }
+
+  .hero-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(8px, 0.9vw, 14px);
+    width: min(84vw, (100svh - 240px) * 2.35);
+  }
+
+  /* Phones and upright tablets: the words stack above and below the portrait, and the grid goes two abreast. */
+  @media (max-width: 1023px) and (orientation: portrait) {
+    .hero-stage {
+      --portrait-h: min(36svh, 78vw);
+      --stage-y: 44%;
+    }
+
+    .hero-word {
+      font-size: min(27vw, 17svh);
+    }
+
+    .hero-word-top {
+      right: auto;
+      left: 4vw;
+      bottom: calc(100% - var(--stage-y) + var(--portrait-h) / 2 - 0.16em);
+    }
+
+    .hero-word-bottom {
+      left: auto;
+      right: 5vw;
+      top: calc(var(--stage-y) + var(--portrait-h) / 2 - 0.4em);
+    }
+
+    .hero-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px 10px;
+      width: min(90vw, (100svh - 260px) * 0.92);
+    }
+  }
+
+  /* Pointing at one project dims its neighbours. */
+  @media (hover: hover) {
+    .hero-card {
+      transition: opacity 0.3s ease;
+    }
+
+    .hero-grid:has(.hero-card:hover) .hero-card:not(:hover) {
+      opacity: 0.4;
+    }
   }
 }

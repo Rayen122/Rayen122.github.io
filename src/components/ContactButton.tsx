@@ -2,24 +2,30 @@ type ContactButtonProps = {
   label?: string
   href?: string
   className?: string
+  /** 'solid' is the main call to action; 'outline' is the quiet one in the header. */
+  variant?: 'solid' | 'outline'
+}
+
+const VARIANTS = {
+  solid: 'min-h-[52px] gap-3 bg-mist px-7 text-base text-ink hover:bg-violet hover:text-white',
+  outline: 'min-h-[40px] gap-2.5 border border-mist/30 px-4 text-[0.9rem] text-mist hover:border-mist',
 }
 
 export default function ContactButton({
   label = 'Me contacter',
   href = 'mailto:rayenborgi654@gmail.com',
   className = '',
+  variant = 'solid',
 }: ContactButtonProps) {
   return (
     <a
       href={href}
-      className={`inline-flex min-h-[44px] shrink-0 items-center justify-center rounded-full px-7 py-3 text-xs font-medium uppercase tracking-widest text-white transition-transform duration-300 hover:scale-[1.04] active:scale-95 sm:px-10 sm:py-3.5 sm:text-sm md:px-12 md:py-4 md:text-base ${className}`}
-      style={{
-        background: 'linear-gradient(123deg, #18011F 7%, #B600A8 37%, #7621B0 72%, #BE4C00 100%)',
-        boxShadow: '0px 4px 4px rgba(181, 1, 167, 0.25), 4px 4px 12px #7721B1 inset',
-        outline: '2px solid #FFFFFF',
-        outlineOffset: '-3px',
-      }}
+      className={`group inline-flex shrink-0 items-center justify-center rounded-full font-medium tracking-tight transition-colors duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-violet active:scale-[0.98] ${VARIANTS[variant]} ${className}`}
     >
+      <span
+        aria-hidden="true"
+        className={`h-1.5 w-1.5 rounded-full bg-violet transition-colors duration-300 ${variant === 'solid' ? 'group-hover:bg-white' : ''}`}
+      />
       {label}
     </a>
   )

@@ -9,8 +9,8 @@ import type { LightboxState } from './Lightbox'
 import { projects } from '../data/projects'
 import type { Project } from '../data/projects'
 
-const RADIUS = 'rounded-[32px] sm:rounded-[50px] md:rounded-[60px]'
-const SHOT_RADIUS = 'rounded-xl sm:rounded-3xl'
+const RADIUS = 'rounded-2xl md:rounded-3xl'
+const SHOT_RADIUS = 'rounded-md md:rounded-lg'
 const ZOOM = 'cursor-zoom-in transition-opacity duration-200 hover:opacity-85'
 
 type OpenGallery = (title: string, images: string[], src: string) => void
@@ -48,34 +48,34 @@ function Card({
     >
       <motion.article
         style={{ scale, top: `calc(var(--stack-step) * ${index})` }}
-        className={`relative flex h-full w-full flex-col gap-3 overflow-hidden border-2 border-[#D7E2EA] bg-[#0C0C0C] p-3 sm:gap-6 sm:p-6 md:p-8 ${RADIUS}`}
+        className={`relative flex h-full w-full flex-col gap-3 overflow-hidden border border-mist/20 bg-[#121115] p-3 sm:gap-6 sm:p-6 md:p-8 ${RADIUS}`}
       >
         <header className="flex shrink-0 flex-col gap-3 md:flex-row md:items-start md:justify-between md:gap-4">
           <div className="flex items-start gap-3 md:gap-8">
             <span
-              className="hero-heading shrink-0 font-black leading-none"
+              className="display shrink-0 tabular-nums text-mist"
               style={{ fontSize: 'clamp(1.9rem, min(7vw, 9svh), 100px)' }}
             >
               {String(index + 1).padStart(2, '0')}
             </span>
             <div className="flex flex-col gap-0.5 pt-0.5 md:gap-2 md:pt-2">
-              <span className="text-[0.6rem] font-light uppercase tracking-[0.18em] text-[#D7E2EA]/60 sm:text-xs sm:tracking-[0.2em]">
+              <span className="text-xs text-mist/65 sm:text-sm">
                 {project.category} · {project.year}
               </span>
               <h3
-                className="font-medium uppercase leading-none text-[#D7E2EA]"
-                style={{ fontSize: 'clamp(1rem, min(2.6vw, 4svh), 2.4rem)' }}
+                className="leading-none tracking-[-0.04em] text-mist"
+                style={{ fontSize: 'clamp(1.35rem, min(3vw, 4.6svh), 2.8rem)' }}
               >
                 {project.name}
               </h3>
-              <p className="line-clamp-2 max-w-3xl pt-1 text-[0.7rem] font-light leading-snug text-[#D7E2EA]/60 sm:text-sm sm:leading-relaxed [@media(min-height:720px)]:sm:line-clamp-3">
+              <p className="line-clamp-2 max-w-3xl pt-1 text-[0.75rem] leading-snug text-mist/65 sm:text-sm sm:leading-relaxed [@media(min-height:720px)]:sm:line-clamp-3">
                 {project.summary}
               </p>
               <ul className="hidden list-none flex-wrap gap-2 pt-2 [@media(min-height:720px)]:sm:flex">
                 {project.stack.map((tech) => (
                   <li
                     key={tech}
-                    className="rounded-full border border-[#D7E2EA]/25 px-3 py-1 text-[0.7rem] font-light uppercase tracking-widest text-[#D7E2EA]/70"
+                    className="rounded-full border border-mist/20 px-3 py-1 text-xs text-mist/75"
                   >
                     {tech}
                   </li>
@@ -86,7 +86,7 @@ function Card({
           {project.href ? (
             <LiveProjectButton href={project.href} label={project.linkLabel ?? 'Voir le site'} />
           ) : (
-            <span className="shrink-0 self-start rounded-full border border-[#D7E2EA]/25 px-3 py-1 text-[0.55rem] font-light uppercase tracking-[0.16em] text-[#D7E2EA]/45 sm:px-5 sm:py-2 sm:text-[0.65rem] sm:tracking-[0.2em]">
+            <span className="shrink-0 self-start rounded-full border border-mist/20 px-3 py-1 text-xs text-mist/60 sm:px-4 sm:py-2 sm:text-sm">
               Projet client · privé
             </span>
           )}
@@ -144,7 +144,7 @@ function Card({
           <button
             type="button"
             onClick={() => open(gallery[0])}
-            className="absolute bottom-2 right-2 inline-flex min-h-[40px] items-center gap-2 rounded-full border border-[#D7E2EA]/40 bg-[#0C0C0C]/80 px-4 py-2 text-[0.65rem] font-medium uppercase tracking-widest text-[#D7E2EA] backdrop-blur transition-colors hover:border-[#D7E2EA] hover:bg-[#D7E2EA] hover:text-[#0C0C0C] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#9C4FE2] sm:bottom-4 sm:right-4 sm:text-xs"
+            className="absolute bottom-2 right-2 inline-flex min-h-[40px] items-center gap-2 rounded-full border border-mist/30 bg-ink/85 px-4 py-2 text-xs font-medium text-mist backdrop-blur transition-colors hover:border-mist hover:bg-mist hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet sm:bottom-4 sm:right-4 sm:text-sm"
           >
             <Images size={16} strokeWidth={2} />
             {gallery.length} photos
@@ -165,13 +165,13 @@ export default function ProjectsSection() {
   return (
     <section
       id="projects"
-      className="relative z-10 -mt-10 rounded-t-[40px] bg-[#0C0C0C] px-3 pb-20 pt-20 sm:-mt-12 sm:rounded-t-[50px] sm:px-6 sm:pt-24 md:-mt-14 md:rounded-t-[60px] md:px-10 md:pt-32"
+      className="px-3 pb-20 pt-14 sm:px-5 md:px-8 md:pt-20"
       style={{ overflowX: 'clip' }}
     >
       <FadeIn delay={0} y={40}>
         <h2
-          className="hero-heading mb-10 text-center font-black uppercase leading-none tracking-tight sm:mb-14"
-          style={{ fontSize: 'clamp(3rem, 12vw, 160px)' }}
+          className="display mx-auto mb-10 max-w-[1400px] px-2 text-mist sm:px-0 md:mb-16"
+          style={{ fontSize: 'clamp(3.6rem, 14vw, 13rem)' }}
         >
           Projets
         </h2>

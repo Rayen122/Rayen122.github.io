@@ -19,47 +19,46 @@ const LINKS = [
 
 export default function ContactSection() {
   return (
-    <footer
-      id="contact"
-      className="relative z-10 flex flex-col items-center gap-12 bg-[#0C0C0C] px-5 pb-12 pt-24 sm:px-8 sm:pt-32 md:px-10 md:pt-40"
-      style={{ overflowX: 'clip' }}
-    >
+    <footer id="contact" className="px-5 pb-8 pt-24 md:px-8 md:pt-40" style={{ overflowX: 'clip' }}>
       <FadeIn delay={0} y={40}>
-        <h2
-          className="hero-heading text-center font-black uppercase leading-none tracking-tight"
-          style={{ fontSize: 'clamp(3rem, 12vw, 160px)' }}
-        >
+        <h2 className="display whitespace-nowrap text-mist" style={{ fontSize: '16.4vw', marginLeft: '-0.05em' }}>
           Parlons-en
         </h2>
       </FadeIn>
 
-      <FadeIn delay={0.15} y={20}>
-        <p
-          className="max-w-[560px] text-center font-light leading-relaxed text-[#D7E2EA]/70"
-          style={{ fontSize: 'clamp(0.95rem, 1.8vw, 1.2rem)' }}
-        >
-          Un site à refaire, une boutique à lancer, une idée à cadrer ? Écrivez-moi ce que vous avez en tête — je
-          réponds avec un plan, un délai et un prix.
-        </p>
-      </FadeIn>
+      <div className="mt-10 grid gap-10 md:mt-16 md:grid-cols-12 md:items-end md:gap-8">
+        <FadeIn delay={0.1} y={20} className="md:col-span-6">
+          <p
+            className="max-w-[34ch] tracking-[-0.02em] text-mist/80"
+            style={{ fontSize: 'clamp(1.15rem, 2vw, 1.75rem)', lineHeight: 1.3 }}
+          >
+            Un site à refaire, une boutique à lancer, une idée à cadrer ? Écrivez-moi ce que vous avez en tête — je
+            réponds avec un plan, un délai et un prix.
+          </p>
+        </FadeIn>
+        <FadeIn delay={0.2} y={20} className="md:col-span-6 md:justify-self-end">
+          <ContactButton label="Écrire un message" />
+        </FadeIn>
+      </div>
 
-      <FadeIn delay={0.3} y={20}>
-        <ContactButton label="Écrire un message" />
-      </FadeIn>
-
-      <FadeIn delay={0.4} y={20} className="w-full max-w-3xl">
-        <ul className="flex list-none flex-col items-center justify-center gap-4 border-t border-[#D7E2EA]/15 pt-8 sm:flex-row sm:gap-10">
+      <div className="mt-20 flex flex-col gap-5 border-t border-mist/15 pt-6 text-sm md:mt-28 md:flex-row md:items-center md:justify-between">
+        <ul className="flex list-none flex-col gap-4 sm:flex-row sm:gap-8">
           {LINKS.map(({ icon: Icon, label, href }) => {
             const content = (
-              <span className="flex items-center gap-2 text-sm font-light text-[#D7E2EA]/60 transition-colors duration-200 hover:text-[#D7E2EA]">
+              <span className="flex items-center gap-2">
                 <Icon size={16} />
                 {label}
               </span>
             )
             return (
-              <li key={label}>
+              <li key={label} className="text-mist/65">
                 {href ? (
-                  <a href={href} target={href.startsWith('http') ? '_blank' : undefined} rel="noreferrer">
+                  <a
+                    href={href}
+                    target={href.startsWith('http') ? '_blank' : undefined}
+                    rel="noreferrer"
+                    className="transition-colors duration-200 hover:text-mist"
+                  >
                     {content}
                   </a>
                 ) : (
@@ -69,11 +68,8 @@ export default function ContactSection() {
             )
           })}
         </ul>
-      </FadeIn>
-
-      <p className="text-xs font-light uppercase tracking-[0.25em] text-[#D7E2EA]/30">
-        © {new Date().getFullYear()} Rayen Borgi
-      </p>
+        <p className="text-mist/60">© {new Date().getFullYear()} Rayen Borgi</p>
+      </div>
     </footer>
   )
 }

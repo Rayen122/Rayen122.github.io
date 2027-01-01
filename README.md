@@ -1,10 +1,10 @@
 # Portfolio — Rayen Borgi
 
-Landing page one-page : hero plein écran, bandeau d'aperçus qui défile au scroll,
-section à propos, services, pile de cartes projets et contact.
+Landing page one-page : hero piloté par le scroll (deux mots qui se croisent, un ruban 3D de
+projets, puis une grille), logos, section à propos, services, pile de cartes projets et contact.
 
 Stack : Vite + React 19 + TypeScript + Tailwind CSS 3 + Framer Motion + Lucide.
-Typo Kanit (Google Fonts), fond `#0C0C0C`, texte `#D7E2EA`.
+Typo Hanken Grotesk (Google Fonts), fond `#0C0C0C`, texte `#D7E2EA`, accent violet `#9C4FE2`.
 
 ## Lancer
 
@@ -20,7 +20,10 @@ npm run preview  # sert le build
 | Quoi | Fichier |
 | --- | --- |
 | Projets mis en avant + autres réalisations | `src/data/projects.ts` |
-| Textes du hero, nav | `src/components/HeroSection.tsx` |
+| Textes du hero, rythme du scroll, ordre des projets sur le ruban | `src/components/HeroSection.tsx` |
+| Nav et menu mobile | `src/components/SiteHeader.tsx` |
+| Trajectoire du ruban 3D (`PATH`) | `src/lib/ribbon.ts` |
+| Photo du hero | `public/brand/portrait.webp` |
 | Texte « à propos » | `src/components/AboutSection.tsx` |
 | Liste des services | `src/components/ServicesSection.tsx` |
 | Email, GitHub, ville | `src/components/ContactSection.tsx` |
@@ -48,6 +51,14 @@ for p in pathlib.Path('public/shots').glob('*.png'):
     if im.width > 1600: im = im.resize((1600, round(im.height*1600/im.width)), Image.LANCZOS)
     im.save(p.with_suffix('.webp'), 'WEBP', quality=80, method=6); p.unlink()
 "
+```
+
+Le ruban et la grille du hero utilisent des vignettes 1024×640 dans `public/ribbon/`, une par projet
+(`<id>.webp`). Pour un nouveau projet, ajouter sa ligne dans
+[`scripts/ribbon-tiles.sh`](scripts/ribbon-tiles.sh) et son `id` dans `RIBBON_ORDER`, puis :
+
+```bash
+npm run tiles   # demande ImageMagick et cwebp
 ```
 
 `npm run review` rejoue la page complète en 1440px et en 390px et écrit les

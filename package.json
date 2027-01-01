@@ -9,6 +9,7 @@
     "lint": "oxlint",
     "preview": "vite preview",
     "shots": "node scripts/shoot.mjs",
+    "tiles": "bash scripts/ribbon-tiles.sh",
     "review": "node scripts/review.mjs",
     "deploy": "bash scripts/deploy.sh"
   },
